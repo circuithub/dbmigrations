@@ -13,6 +13,7 @@ import qualified CycleDetectionTest
 import qualified StoreTest
 import qualified LinearMigrationsTest
 import qualified ConfigurationTest
+import qualified NonLinearStressTest
 
 import Control.Exception ( SomeException(..) )
 
@@ -27,6 +28,8 @@ loadTests = do
                            return $ "Linear migrations" ~: test linTests
                       , do cfgTests <- ConfigurationTest.tests
                            return $ "Configuration tests" ~: test cfgTests
+                      , do stressTests <- NonLinearStressTest.tests
+                           return $ "Non-linear DAG stress" ~: test stressTests
                       ]
   return $ concat [ ioTests
                   , DependencyTest.tests
