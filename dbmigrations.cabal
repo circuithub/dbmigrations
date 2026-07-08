@@ -77,7 +77,7 @@ Library
     mtl >= 2.1,
     filepath >= 1.1,
     directory >= 1.0,
-    fgl >= 5.4,
+    algebraic-graphs >= 0.7,
     template-haskell,
     yaml,
     bytestring >= 0.9,
@@ -94,7 +94,6 @@ Library
           Database.Schema.Migrations
           Database.Schema.Migrations.Backend
           Database.Schema.Migrations.Backend.HDBC
-          Database.Schema.Migrations.CycleDetection
           Database.Schema.Migrations.Dependencies
           Database.Schema.Migrations.Filesystem
           Database.Schema.Migrations.Filesystem.Serialize
@@ -118,7 +117,7 @@ test-suite dbmigrations-tests
     mtl >= 2.1,
     filepath >= 1.1,
     directory >= 1.0,
-    fgl >= 5.4,
+    algebraic-graphs >= 0.7,
     template-haskell,
     yaml,
     bytestring >= 0.9,
@@ -134,7 +133,6 @@ test-suite dbmigrations-tests
   other-modules:
     Common
     CommonTH
-    CycleDetectionTest
     DependencyTest
     FilesystemParseTest
     FilesystemSerializeTest

@@ -9,7 +9,6 @@ import qualified MigrationsTest
 import qualified FilesystemSerializeTest
 import qualified FilesystemParseTest
 import qualified FilesystemTest
-import qualified CycleDetectionTest
 import qualified StoreTest
 import qualified LinearMigrationsTest
 import qualified ConfigurationTest
@@ -35,7 +34,6 @@ loadTests = do
                   , DependencyTest.tests
                   , FilesystemSerializeTest.tests
                   , MigrationsTest.tests
-                  , CycleDetectionTest.tests
                   , StoreTest.tests
                   ]
 

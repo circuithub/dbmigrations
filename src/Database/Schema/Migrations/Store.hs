@@ -28,7 +28,8 @@ import Data.Maybe ( isJust )
 import Control.Monad ( mzero )
 import Control.Applicative ( (<$>) )
 import qualified Data.Map as Map
-import Data.Graph.Inductive.Graph ( labNodes, indeg )
+import qualified Data.Set as Set
+import Algebra.Graph.AdjacencyMap ( adjacencyMap, vertexList )
 
 import Database.Schema.Migrations.Migration
     ( Migration(..)
@@ -155,5 +156,6 @@ depGraphFromMapping mapping = mkDepGraph $ Map.elems mapping
 -- |Finds migrations that no other migration depends on (effectively finds all
 -- vertices with in-degree equal to zero).
 leafMigrations :: StoreData -> [Text]
-leafMigrations s = [l | (n, l) <- labNodes g, indeg g n == 0]
+leafMigrations s = [l | l <- vertexList g, l `Set.notMember` dependedOn]
     where g = depGraph $ storeDataGraph s
+          dependedOn = Set.unions $ Map.elems $ adjacencyMap g
