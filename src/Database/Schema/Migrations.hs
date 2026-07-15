@@ -71,7 +71,8 @@ migrationsToApply storeData backend migration = do
   allMissing <- missingMigrations backend storeData
 
   let deps = (dependencies graph $ mId migration) ++ [mId migration]
-      namesToInstall = [ e | e <- deps, e `elem` allMissing ]
+      missing = Set.fromList allMissing
+      namesToInstall = [ e | e <- deps, e `Set.member` missing ]
       loadedMigrations = catMaybes $ map (S.storeLookup storeData) namesToInstall
 
   return loadedMigrations
@@ -87,7 +88,8 @@ migrationsToRevert storeData backend migration = do
   allInstalled <- B.getMigrations backend
 
   let rDeps = (reverseDependencies graph $ mId migration) ++ [mId migration]
-      namesToRevert = [ e | e <- rDeps, e `elem` allInstalled ]
+      installed = Set.fromList allInstalled
+      namesToRevert = [ e | e <- rDeps, e `Set.member` installed ]
       loadedMigrations = catMaybes $ map (S.storeLookup storeData) namesToRevert
 
   return loadedMigrations
